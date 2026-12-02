@@ -60,7 +60,7 @@ export default function BookCard({ book, borrowed, onLoan }) {
         >
           {borrowed ? "Emprestado" : available ? "Emprestar" : "Indisponível"}
         </Button>
-
+// Simula uma consulta assíncrona de disponibilidade utilizando Promise e setTimeout.
         <Button
           variant="outline"
           className="w-full"

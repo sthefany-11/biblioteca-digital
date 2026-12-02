@@ -20,11 +20,13 @@ export default function App() {
     ? books
     : books.filter(book => book.genre === activeGenre)
 
+    // Atualiza o gênero selecionado e registra a atividade.
   function changeGenre(genre) {
     setActiveGenre(genre)
     emit(`Filtro aplicado: ${genre}`)
   }
 
+  // Realiza o empréstimo sem permitir livros duplicados ou indisponíveis.
   function borrowBook(book) {
     if (!book.available || loans.some(loan => loan.id === book.id)) {
       return
@@ -38,7 +40,7 @@ export default function App() {
 
     emit(`Livro emprestado: ${book.title}`)
   }
-
+// Remove o livro da lista de empréstimos de forma imutável.
   function returnBook(id) {
     const book = loans.find(loan => loan.id === id)
 
@@ -51,10 +53,12 @@ export default function App() {
     emit(`Livro devolvido: ${book.title}`)
   }
 
+  // Registra o evento de reserva por e-mail.
   function reserveBook(email) {
     emit(`Reserva enviada para: ${email}`)
   }
 
+  // Alterna entre o tema claro e o tema escuro.
   function toggleTheme() {
     setDarkMode(previous => !previous)
   }

@@ -6,6 +6,7 @@ import { Card, CardContent } from "@/components/ui/card"
 export default function ActivityPanel() {
   const [activities, setActivities] = useState([])
 
+  // Inscreve o componente no Event Bus e remove a inscrição ao desmontar.
   useEffect(() => {
     const unsubscribe = subscribe(message => {
       setActivities(previous => [
